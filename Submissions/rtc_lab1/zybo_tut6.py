@@ -33,5 +33,8 @@ print('\n---------------------------------------')
 #  TODO: print out also the number of all files
 #        inside our current working directory
 
+all_files = os.listdir(".")
+print('Number of all files in current directory:', len(all_files))
+
 while True:
     time.sleep(1)
