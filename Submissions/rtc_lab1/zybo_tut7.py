@@ -47,5 +47,8 @@ for i,item in enumerate(list3):
 #  TODO:  create a list of 10 elements, containing odd numbers in ascending order,
 #         starting from 4, and print the list
 
+odd_numbers = [i for i in range(5, 24, 2)]
+print('List of odd numbers:', odd_numbers)
+
 while True:
     time.sleep(1)
