@@ -33,9 +33,9 @@ print(type(os.getcwd))
 #    2   print out the data type of sys.platform()
 #    3)  print out the data type of platform.architecture())
 
-if(sys.platform == 'armv7l'):
+if(sys.platform == 'linux'):
     print('Script runs on ZYBO')
-else:
+if(sys.platform == 'win32'):
     print('Script runs on PC')
 
 print('Data type of sys.platform():', type(sys.platform))
