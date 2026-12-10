@@ -29,5 +29,13 @@ for i,file in enumerate(file_list):
 # TODO:
 #    1)  add and print an extra list that contains all NON-Python files!
 
+non_py_list = []  # create empty list
+for file in os.listdir():
+    if not file.endswith(".py"):    # only consider non-python files
+         non_py_list.append(file) # append element to list
+
+print('\n----Content of non-Python files is:')
+for i,file in enumerate(non_py_list):
+    print('{:4d}\t{}'.format(i,file))
 while True:
     time.sleep(1)
