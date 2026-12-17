@@ -24,7 +24,7 @@ def profiler(n):
 #  TODO: 1) for 1000 write operations to the pmod, determine min, max and average times
 #        2) print the results
 #
-pmod_addr = 0x05 # pmod_o address from register table
+pmod_addr = 0x0F # pmod_o address from register table
 cnt = 0
 times = []
 while True:

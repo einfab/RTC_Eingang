@@ -1,12 +1,13 @@
 #! /usr/bin/python3
 """
-RegBlock class from zybo_tut14.py, used as module in zybo_tut17.py - zybo_tut22.py
+$list 115
+$comment mmap() to map physical address to virtual address - use binary file in Windows
 """
 
 import mmap
 import struct
 import os
-import numpy as np
+import numpy as np  
 
 
 class RegBlock:
@@ -24,28 +25,27 @@ class RegBlock:
             if not os.path.isfile(self.path):
                 memBuffer = np.arange(0x20000,dtype='int') # creat numpy array if file does not exist
                 with open(self.path,'wb') as f:
-                    f.write(np.ndarray.tobytes(memBuffer))
+                    f.write(np.ndarray.tobytes(memBuffer))    
             size = 0x10000    # min. size is 64KB for Windows
             baseAddress = 0
             print('init REGBLOCK: {:08X} {}'.format(baseAddress,size))
             with open(self.path, "r+b" ) as f:
                 self.mem = mmap.mmap(f.fileno(), size,offset = baseAddress)
-
+            
     def close(self):
         self.mem.close()
-
+        
     def set_u32(self, address, val):
         address = address * 4
         self.mem[address:address+4] = struct.pack("<L", val & 0xffffffff)
 
     def get_u32(self, address):
-
         address = address * 4
         return struct.unpack("L", self.mem[address:address+4])[0]
 
     def get_i16(self, address):
         address = address * 4
         return struct.unpack("h", self.mem[address:address+2])[0],struct.unpack("h", self.mem[address+2:address+4])[0]
-
+        
     def get_path(self):
         return self.path
