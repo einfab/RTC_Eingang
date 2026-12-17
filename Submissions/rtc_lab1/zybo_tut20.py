@@ -24,13 +24,18 @@ def profiler(n):
 #  TODO: 1) for 1000 write operations to the pmod, determine min, max and average times
 #        2) print the results
 #
-pmod_addr = # ????? get pmod_o address from register table
+pmod_addr = 0x05 # pmod_o address from register table
 cnt = 0
+times = []
 while True:
     profiler(0)                        # dummy read from profiler register
     ip['core'].set_u32(pmod_addr,cnt)  # write couter value to PMOD
     deltatime = profiler(0)            # time difference since dummy read
+    times.append(deltatime/100)        # 10ns -> us
     cnt += 1
     if (cnt % 1000) == 0:
-        print(deltatime)
+        print('min:',min(times),'us')
+        print('max:',max(times),'us')
+        print('average:',sum(times)/len(times),'us')
+        times = []                     # start again for the next 1000 writes
     time.sleep(0.001)
