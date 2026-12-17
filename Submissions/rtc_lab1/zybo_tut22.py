@@ -41,18 +41,26 @@ def get_buttons(val):
 #=========================================================================================
 #  TODO: 1) instead of sliders, read button state and output values on console and on leds
 
+buttons_addr = 0x0
+leds_addr = 0x1
+pmod_addr = 0x0F
 
-#
-pmod_addr = 0x05
+def set_leds(val):
+    ip['core'].set_u32(leds_addr,val)
+
+def get_buttons():
+    value = ip['core'].get_u32(buttons_addr)
+    value &= 0xF
+    return value
+
 cnt = 0
 while True:
     profiler(0)                 # dummy read from profiler register
-    sliders = get_sliders()
-    set_pmod(sliders)
-    set_leds(sliders)
+    buttons = get_buttons()
+    set_pmod(buttons)
+    set_leds(buttons)
     deltatime = profiler(0)     # time difference since dummy read
     if (cnt % 10) == 0:
-        print(sliders,end='\r')
-        print('sliders = {:X}\r'.format(sliders),end='')
+        print('buttons = {:X}\r'.format(buttons),end='')
     cnt += 1
     time.sleep(0.1)
