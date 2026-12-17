@@ -34,6 +34,7 @@ for file in file_list:
                 found = True
                 position = line.find('$comment')     # find the position of the search string
                 comment = line[position+8:].strip()  # strip newline char from line
+                break  # stop after first occurrence
         if found:
             c_list.append([file,comment])
 
@@ -71,7 +72,7 @@ if True:
     for i,item in enumerate(l_list):
         cmd = 'copy {} tuts{}zybo_tut{:d}.py'.format(item[0],os.path.sep,i)
         print(cmd)
-        os.system(cmd)
+        #os.system(cmd)  # commented out, 'copy' does not exist on Linux (Zybo)
 
 
 
@@ -80,6 +81,9 @@ if True:
 #     change the code such that only the first occurrence of $comment is found!
 
 #     because this fails for particularly THIS python script
+#
+#  Fix: added a break in the first loop after $comment is found,
+#       so it stops at the first occurrence instead of taking the last one
 #
 while True:
     time.sleep(1)

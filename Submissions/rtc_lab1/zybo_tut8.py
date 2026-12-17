@@ -34,5 +34,21 @@ print('\n',list5,list6,list7)
 #         1) create sorted lists in ascending and descending order and print the lists
 #         2) pop the first element from the list and append 'burnt' at the end - print the result
 #         3) again, sort in ascending and descending order and print
+
+steaks = ['raw', 'well-done', 'medium']
+
+#1)
+print('\nAscending:', sorted(steaks))
+print('Descending:', sorted(steaks, reverse=True))
+
+#2)
+first = steaks.pop(0)
+steaks.append('burnt')
+print('\nPopped:', first, 'Resulting list:', steaks)
+
+#3)
+print('\nAscending:', sorted(steaks))
+print('Descending:', sorted(steaks, reverse=True))
+
 while True:
     time.sleep(1)

@@ -35,6 +35,15 @@ print('\n---------------------------------------')
 #        2) sort this list in ascending order  and print it
 #        3) compute and print the sum of all file sizes
 
+#1)
+sizes = [file[1] for file in result]
+
+#2)
+sizes_sorted = sorted(sizes)
+print('Sorted file sizes:', sizes_sorted)
+
+#3)
+print('Sum of file sizes:', sum(sizes), 'bytes')
 
 while True:
     time.sleep(1)
