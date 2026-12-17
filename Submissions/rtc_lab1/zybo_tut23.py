@@ -29,3 +29,23 @@ plt.show()
 #
 #  TODO:  add a function to plot the image, when a ZYBO button is pressed
 #
+
+import time
+from regBlockEMU import RegBlock
+
+core = RegBlock(0x83C10000,0x1000)
+buttons_addr = 0x0
+
+def get_buttons():
+    value = core.get_u32(buttons_addr)
+    value &= 0xF
+    return value
+
+def plot_image():
+    plt.imshow(image)
+    plt.show()
+
+while True:
+    if get_buttons() != 0:
+        plot_image()
+    time.sleep(0.1)
