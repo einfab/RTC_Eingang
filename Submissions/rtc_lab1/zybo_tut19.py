@@ -29,6 +29,18 @@ print(timestamp)
 #  TODO: 1) Determine the runtime jitter of the for-loop
 #
 #
+
+#1)
+# same as tut18: values are the time between two reads, first value is not from the loop
+delta_us = []
+for item in timestamp[1:]:
+    delta_us.append(item/100)  # 10ns -> us
+print('delta times in us:',delta_us)
+print('min:',min(delta_us),'us')
+print('max:',max(delta_us),'us')
+jitter = max(delta_us)-min(delta_us)
+print('jitter (max - min):',jitter,'us')
+
 cnt = 0
 while True:
     ip['core'].set_u32(0x5,cnt)

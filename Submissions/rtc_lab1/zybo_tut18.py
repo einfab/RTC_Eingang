@@ -44,5 +44,15 @@ for item in timestamps:
 #
 #  TODO:  determine the min, max and average delta times of the for-loop iterations in usec
 
+# the values are already the time between two reads
+# first value is not from the loop, so we skip it
+delta_us = []
+for item in timestamps[1:]:
+    delta_us.append(item/100)  # 10ns -> us
+print('\ndelta times in us:',delta_us)
+print('min:',min(delta_us),'us')
+print('max:',max(delta_us),'us')
+print('average:',sum(delta_us)/len(delta_us),'us')
+
 while True:
     time.sleep(1)

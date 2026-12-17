@@ -37,5 +37,17 @@ print(delta)
 #  TODO: 1) analyze the results of the measurements
 #        2) determine the max. and min. delta time
 
+#1)
+# the value we read is not 0x12345678, the register is a counter that keeps counting up
+# we sleep 0.1s and the counter goes up ~100 -> counter counts in ms
+# second loop continues where the first one stopped (0x1658EA = 1464554 -> +100 = 1464654)
+# delta is 100 or 101 -> loop takes ~100.2 ms (sleep + python overhead ~0.2 ms),
+# counter only counts whole ms so we see 100 or sometimes 101
+# smaller differences than 1 ms we can not see
+
+#2)
+print('max delta:',max(delta))
+print('min delta:',min(delta))
+
 while True:
     time.sleep(1)
