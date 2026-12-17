@@ -6,7 +6,7 @@ Created on Mon Mar  8 21:08:32 2021
 $list 110
 $comment Dictionary conversion into list
 """
-import time
+import time,os
 
 price_dict = {'bananas':70,'oranges': 110,'apples': 100}
 
@@ -35,5 +35,26 @@ for item in sorted_price_items:
 #            in your working directory
 #         2) Create a dictionary where: KEY is the file extension, value is the number of such files
 #         3) Create a list from this dictionary and sort it with descending order, print the result
+
+#1)
+py_count = 0
+vhd_count = 0
+txt_count = 0
+for file in os.listdir("."):
+    if file.endswith(".py"):
+        py_count += 1
+    elif file.endswith(".vhd"):
+        vhd_count += 1
+    elif file.endswith(".txt"):
+        txt_count += 1
+
+#2)
+ext_dict = {'.py': py_count, '.vhd': vhd_count, '.txt': txt_count}
+print('\n',ext_dict)
+
+#3)
+ext_list = sorted(ext_dict.items(), key=lambda x: x[1], reverse=True)
+print(ext_list)
+
 while True:
     time.sleep(1)

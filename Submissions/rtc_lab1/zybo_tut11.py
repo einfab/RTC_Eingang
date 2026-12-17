@@ -28,5 +28,18 @@ print('loaded dictionary:',loaded_dict)
 # TODO: change the dictionary such that the price becomes the key and the fruit becomes the value !
 #       save the dictionary to a text file, reload it again and print it out
 
+swapped_dict = {}
+for key in price_dict:
+    swapped_dict[price_dict[key]] = key
+print('\nswapped dictionary:',swapped_dict)
+
+with open('dict_swapped.txt','w') as f:
+    f.write(str(swapped_dict))
+
+with open('dict_swapped.txt','r') as f:
+    loaded_swapped = eval(f.read())
+
+print('loaded swapped dictionary:',loaded_swapped)
+
 while True:
     time.sleep(1)
